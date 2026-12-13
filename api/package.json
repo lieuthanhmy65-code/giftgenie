@@ -1,0 +1,1 @@
+{"devDependencies":{"@cloudflare/workers-types":"^4.20251130.0","typescript":"~5.9.2","wrangler":"^4.0.0"},"name":"merry-shipmas-api","private":true,"scripts":{"check":"tsc --noEmit","deploy":"wrangler deploy","dev":"wrangler dev --local --port 8787"},"type":"module","version":"0.0.0"}

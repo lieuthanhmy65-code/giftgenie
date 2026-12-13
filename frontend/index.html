@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>GiftGenie — Christmas AI Gift &amp; Card Studio</title>
+    <meta
+      name="description"
+      content="Find the perfect Christmas gift and generate a heartfelt card with AI. Built for Merry Shipmas 2026."
+    />
+  </head>
+  <body>
+    <div class="snow" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="brand">🎄 <span data-i18n="app.title">GiftGenie</span></div>
+      <button id="lang-toggle" class="lang-toggle" type="button" aria-label="Switch language">
+        中文
+      </button>
+    </header>
+
+    <main>
+      <!-- Shared card view (shown when the URL has #card=...) -->
+      <section id="shared-view" class="shared-view" hidden>
+        <p class="shared-kicker" data-i18n="shared.kicker">Someone made you a Christmas card</p>
+        <div id="shared-card-slot"></div>
+        <button id="make-own" class="btn" type="button" data-i18n="shared.makeOwn">
+          Make your own card
+        </button>
+      </section>
+
+      <section class="hero">
+        <h1 data-i18n="app.headline">The right gift. The right words.</h1>
+        <p data-i18n="app.tagline">
+          Tell us who it's for — AI finds the gift and writes the card.
+        </p>
+      </section>
+
+      <nav class="tabs" role="tablist">
+        <button id="tab-gift" class="tab active" type="button" role="tab" aria-selected="true" data-i18n="gift.title">
+          Gift Finder
+        </button>
+        <button id="tab-card" class="tab" type="button" role="tab" aria-selected="false" data-i18n="card.title">
+          Card Maker
+        </button>
+      </nav>
+
+      <!-- Gift Finder -->
+      <section id="panel-gift" class="panel">
+        <form id="gift-form" class="form" novalidate>
+          <label class="field">
+            <span data-i18n="gift.recipient">Who is it for?</span>
+            <input
+              id="gift-recipient"
+              type="text"
+              maxlength="80"
+              data-i18n-ph="gift.recipientPh"
+              placeholder="e.g. my roommate Amy"
+              required
+            />
+          </label>
+          <div class="field-row">
+            <label class="field">
+              <span data-i18n="gift.relationship">Relationship</span>
+              <select id="gift-relationship">
+                <option value="friend" data-i18n="rel.friend">Friend</option>
+                <option value="classmate" data-i18n="rel.classmate">Classmate</option>
+                <option value="roommate" data-i18n="rel.roommate">Roommate</option>
+                <option value="partner" data-i18n="rel.partner">Partner</option>
+                <option value="family" data-i18n="rel.family">Family</option>
+                <option value="teacher" data-i18n="rel.teacher">Teacher</option>
+                <option value="coworker" data-i18n="rel.coworker">Coworker</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="gift.budget">Budget</span>
+              <select id="gift-budget">
+                <option value="tier1" data-i18n="budget.1">Under $10</option>
+                <option value="tier2" data-i18n="budget.2">$10 – $20</option>
+                <option value="tier3" selected data-i18n="budget.3">$20 – $50</option>
+                <option value="tier4" data-i18n="budget.4">$50 – $100</option>
+                <option value="tier5" data-i18n="budget.5">Over $100</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span data-i18n="gift.interests">Their interests</span>
+            <input
+              id="gift-interests"
+              type="text"
+              maxlength="200"
+              data-i18n-ph="gift.interestsPh"
+              placeholder="e.g. drawing, coffee, K-pop"
+            />
+          </label>
+          <label class="field">
+            <span data-i18n="gift.notes">Anything else? (optional)</span>
+            <input
+              id="gift-notes"
+              type="text"
+              maxlength="300"
+              data-i18n-ph="gift.notesPh"
+              placeholder="e.g. hates socks, loves handmade things"
+            />
+          </label>
+          <button class="btn btn-wide" type="submit" data-i18n="gift.button">
+            Find gift ideas
+          </button>
+          <p class="form-error" id="gift-error" role="alert" aria-live="polite" hidden></p>
+        </form>
+
+        <div id="gift-results" class="results" hidden>
+          <h3 data-i18n="gift.resultsTitle">Gift ideas</h3>
+          <div id="gift-list" class="gift-list"></div>
+          <p id="gift-text" class="gift-text" hidden></p>
+        </div>
+      </section>
+
+      <!-- Card Maker -->
+      <section id="panel-card" class="panel" hidden>
+        <form id="card-form" class="form" novalidate>
+          <div class="field-row">
+            <label class="field">
+              <span data-i18n="card.to">To</span>
+              <input
+                id="card-to"
+                type="text"
+                maxlength="80"
+                data-i18n-ph="card.toPh"
+                placeholder="e.g. Amy"
+                required
+              />
+            </label>
+            <label class="field">
+              <span data-i18n="card.from">From (optional)</span>
+              <input
+                id="card-from"
+                type="text"
+                maxlength="80"
+                data-i18n-ph="card.fromPh"
+                placeholder="e.g. Alex"
+              />
+            </label>
+          </div>
+          <div class="field-row">
+            <label class="field">
+              <span data-i18n="card.tone">Tone</span>
+              <select id="card-tone">
+                <option value="warm and heartfelt" data-i18n="tone.warm">Warm</option>
+                <option value="funny and playful" data-i18n="tone.funny">Funny</option>
+                <option value="sweet and romantic" data-i18n="tone.romantic">Romantic</option>
+                <option value="cute and cheerful" data-i18n="tone.cute">Cute</option>
+                <option value="formal and respectful" data-i18n="tone.formal">Formal</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="card.theme">Card style</span>
+              <select id="card-theme">
+                <option value="classic" data-i18n="theme.classic">Classic red</option>
+                <option value="night" data-i18n="theme.night">Snowy night</option>
+                <option value="gold" data-i18n="theme.gold">Golden glow</option>
+              </select>
+            </label>
+          </div>
+          <label class="field">
+            <span data-i18n="card.details">Mention something personal (optional)</span>
+            <textarea
+              id="card-details"
+              rows="3"
+              maxlength="400"
+              data-i18n-ph="card.detailsPh"
+              placeholder="e.g. thank her for helping me move dorms; wish her luck on finals"
+            ></textarea>
+          </label>
+          <button class="btn btn-wide" type="submit" data-i18n="card.button">
+            Generate my card
+          </button>
+          <p class="form-error" id="card-error" role="alert" aria-live="polite" hidden></p>
+        </form>
+
+        <div id="card-result" class="results" hidden>
+          <div id="card-preview-slot"></div>
+          <div class="share-row">
+            <button id="copy-link" class="btn" type="button" data-i18n="share.button">
+              Copy share link
+            </button>
+            <button id="regen-card" class="btn btn-secondary" type="button" data-i18n="card.regen">
+              Write another
+            </button>
+          </div>
+          <p class="hint" id="share-status" data-i18n="share.hint">
+            The card travels inside the link — whoever opens it sees this exact card.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p data-i18n="footer.note">
+        Built for Merry Shipmas 2026 · Dec 12–19 · Free AI gift &amp; card studio
+      </p>
+    </footer>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+name = "merry-shipmas-api"
+main = "src/index.ts"
+compatibility_date = "2026-12-09"
+workers_dev = true
+
+# Model routes (Dahl -> Runcomputer -> OpenRouter free) and their model
+# lists live in src/index.ts. All three routes are free-tier only.
+#
+# Per-IP rate limit for /api/generate (free-tier quotas are the asset).
+[[ratelimits]]
+name = "RATE_LIMITER"
+namespace_id = "1001"
+simple = { limit = 10, period = 60 }
+
+# Secrets (never commit real values):
+#   npx wrangler secret put DAHL_API_KEY
+#   npx wrangler secret put RUNCOMPUTER_API_KEY
+#   npx wrangler secret put OPENROUTER_API_KEY
+#   npx wrangler secret put PROXY_SECRET   (same value as the Pages secret)
+# Local dev: put them in api/.dev.vars (gitignored, same format as .env).
