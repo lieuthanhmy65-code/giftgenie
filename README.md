@@ -10,6 +10,12 @@ Tell GiftGenie who the gift is for, your budget, and what they love — it picks
 
 Built for the [Merry Shipmas](https://app.merryshipmas.com) hackathon (Dec 2026) and submitted for judging.
 
+![GiftGenie landing page](docs/screenshots/landing.png)
+
+A card opened from its share link — the whole card travels inside the URL, no account or database needed:
+
+![A Christmas card rendered from its share link](docs/screenshots/card.png)
+
 ## What it does
 
 Two tools in one bilingual (EN/中文） page:
