@@ -12,6 +12,10 @@ Built for the [Merry Shipmas](https://app.merryshipmas.com) hackathon (Dec 2026)
 
 ![GiftGenie landing page](docs/screenshots/landing.png)
 
+Gift Finder turns a recipient, budget, and interests into concrete picks with reasons:
+
+![Gift Finder results](docs/screenshots/gift-results.png)
+
 A card opened from its share link — the whole card travels inside the URL, no account or database needed:
 
 ![A Christmas card rendered from its share link](docs/screenshots/card.png)
